@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reyhan Nurdin — Security Proyek Pembangunan Pelabuhan</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #132033;
+      --card-2: #182840;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #facc15;
+      --accent-dark: #ca8a04;
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #070d16 0%, var(--bg) 45%, #0c1726 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(19, 32, 51, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #0b1320;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background: #fde047;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .intro {
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      max-width: 78ch;
+      margin-bottom: 14px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b1320;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .patrol-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .patrol-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--card-2);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .patrol-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .status.done {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--ok);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 24px;
+    }
+
+    .modal h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .modal p {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .close-btn {
+      margin-top: 14px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">PORT CONSTRUCTION SECURITY • OPS</div>
+      <button class="btn" id="openBadge">Kartu ID Security</button>
+    </header>
+
+    <section class="hero">
+      <div class="tag">Proyek Pembangunan Pelabuhan</div>
+      <h1>Reyhan Nurdin</h1>
+      <p class="intro">
+        Halo, saya <strong>Reyhan Nurdin</strong>, bertugas sebagai <strong>Security Proyek</strong> pada area
+        <strong>Proyek Pembangunan Pelabuhan</strong>. Fokus utama saya adalah menjaga ketertiban akses keluar-masuk,
+        mengamankan aset konstruksi serta alat berat di kawasan darat dan sekitar dermaga, serta mendukung keselamatan
+        kerja seluruh personel proyek.
+      </p>
+      <p class="sub">
+        Kesiapsiagaan lapangan, pengendalian akses ketat, patroli rutin, dan pelaporan insiden yang cepat dan akurat.
+      </p>
+    </section>
+
+    <section>
+      <h2>Jobdesc & Tanggung Jawab Security Proyek</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="akses">Akses & Gerbang</button>
+        <button class="filter-btn" data-filter="patroli">Patroli & Aset</button>
+        <button class="filter-btn" data-filter="darurat">K3 & Darurat</button>
+      </div>
+
+      <div class="grid" id="jobGrid">
+        <article class="card" data-cat="akses">
+          <h3>Pengawasan Akses Masuk & Keluar</h3>
+          <p>Memeriksa identitas pekerja, tamu, subkontraktor, dan surat jalan kendaraan proyek di pos penjagaan.</p>
+        </article>
+        <article class="card" data-cat="patroli">
+          <h3>Patroli Area Proyek & Dermaga</h3>
+          <p>Melakukan ronda terjadwal dan insidental ke zona kerja, pagar pembatas, titik material, dan area tepi laut.</p>
+        </article>
+        <article class="card" data-cat="patroli">
+          <h3>Pengamanan Material & Alat Berat</h3>
+          <p>Mencegah pencurian, penyalahgunaan, maupun kerusakan pada besi, semen, bahan bakar, crane, dan ekskavator.</p>
+        </article>
+        <article class="card" data-cat="akses">
+          <h3>Pengaturan Lalu Lintas Kendaraan Proyek</h3>
+          <p>Mengatur antrean truk dump, mixer, dan trailer pengiriman agar arus keluar-masuk site tetap tertib dan aman.</p>
+        </article>
+        <article class="card" data-cat="darurat">
+          <h3>Pendukung Kepatuhan K3 (HSE)</h3>
+          <p>Mengingatkan penggunaan APD dasar di area gerbang/site serta mencegah pihak tidak berkepentingan masuk zona bahaya.</p>
+        </article>
+        <article class="card" data-cat="darurat">
+          <h3>Pelaporan Harian & Tanggap Darurat</h3>
+          <p>Mencatat kejadian di buku mutasi/logbook shift serta berkoordinasi cepat saat terjadi insiden, kebakaran, atau kecelakaan.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="patrol-box">
+      <h2>Checklist Patroli Pos (Klik untuk Update Status)</h2>
+      <div class="patrol-item" data-done="false">
+        <span>Pos 1 — Gerbang Utama & Pos Pemeriksaan Kendaraan</span>
+        <span class="status">Belum Dicek</span>
+      </div>
+      <div class="patrol-item" data-done="false">
+        <span>Pos 2 — Area Dermaga & Tepi Konstruksi Laut</span>
+        <span class="status">Belum Dicek</span>
+      </div>
+      <div class="patrol-item" data-done="false">
+        <span>Pos 3 — Gudang Material & Stok Bahan Proyek</span>
+        <span class="status">Belum Dicek</span>
+      </div>
+      <div class="patrol-item" data-done="false">
+        <span>Pos 4 — Pool Alat Berat & Area Bahan Bakar</span>
+        <span class="status">Belum Dicek</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="badgeModal">
+    <div class="modal">
+      <h3>IDENTITAS PERSONEL PROYEK</h3>
+      <p><strong>Nama:</strong> Reyhan Nurdin</p>
+      <p><strong>Posisi:</strong> Security Proyek</p>
+      <p><strong>Lingkungan Kerja:</strong> Proyek Pembangunan Pelabuhan</p>
+      <p><strong>Status Tugas:</strong> Aktif — Pengamanan Site & Aset</p>
+      <button class="btn close-btn" id="closeBadge">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#jobGrid .card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = filter === "all" || card.dataset.cat === filter ? "block" : "none";
+        });
+      });
+    });
+
+    const patrolItems = document.querySelectorAll(".patrol-item");
+    patrolItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const done = item.dataset.done === "true";
+        item.dataset.done = String(!done);
+        const badge = item.querySelector(".status");
+        if (!done) {
+          badge.textContent = "Aman / Terpantau";
+          badge.classList.add("done");
+        } else {
+          badge.textContent = "Belum Dicek";
+          badge.classList.remove("done");
+        }
+      });
+    });
+
+    const badgeModal = document.getElementById("badgeModal");
+    document.getElementById("openBadge").addEventListener("click", () => badgeModal.classList.add("show"));
+    document.getElementById("closeBadge").addEventListener("click", () => badgeModal.classList.remove("show"));
+    badgeModal.addEventListener("click", (e) => {
+      if (e.target === badgeModal) badgeModal.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
